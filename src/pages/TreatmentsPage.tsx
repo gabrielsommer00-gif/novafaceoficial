@@ -7,8 +7,10 @@ import { TypewriterHeading } from '../components/TypewriterHeading.tsx';
 import {
   CATEGORY_SHOWCASE,
   getCategoryDisplayName,
+  getTreatmentCategoriesLabel,
   resolveCorporalSubGroup,
   resolveFacialSubGroup,
+  treatmentMatchesCategory,
   type CorporalSubGroup,
   type FacialSubGroup,
 } from '../lib/categoryMedia.ts';
@@ -91,13 +93,13 @@ export function TreatmentsPage({
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return activeList.filter((t) => {
-      const catMatch =
-        selectedCategory === 'Todas' || t.category === selectedCategory;
-      const displayCategory = getCategoryDisplayName(t.category).toLowerCase();
+      const catMatch = treatmentMatchesCategory(t, selectedCategory);
+      const displayCategory = getTreatmentCategoriesLabel(t).toLowerCase();
       const subGroup =
-        t.category === 'Estética Facial'
+        selectedCategory === 'Estética Facial' || t.category === 'Estética Facial'
           ? resolveFacialSubGroup(t.slug).toLowerCase()
-          : t.category === 'Estética Corporal'
+          : selectedCategory === 'Estética Corporal' ||
+              t.category === 'Estética Corporal'
             ? resolveCorporalSubGroup(t.slug).toLowerCase()
             : '';
       const profName = (t.professional_name || '').toLowerCase();
@@ -162,7 +164,7 @@ export function TreatmentsPage({
         <div className="p-6 flex flex-col flex-1 justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 text-xs text-[#524B47]">
-              <span>{getCategoryDisplayName(treatment.category)}</span>
+              <span>{getTreatmentCategoriesLabel(treatment)}</span>
               <span aria-hidden="true">·</span>
               <span>
                 {treatment.status === 'available'

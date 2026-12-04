@@ -195,14 +195,14 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
     {
       id: 6,
       slug: 'laser-co2-fracionado',
-      name: 'Laser CO₂ fracionado facial',
+      name: 'Laser CO₂ Fracionado Facial e Corporal',
       category: 'Estética Facial',
       short_description:
-        'Renovação da pele facial a laser, com foco em linhas finas, cicatrizes de acne e irregularidades na textura.',
+        'Renovação da pele facial e corporal a laser, com foco na melhora gradual da textura, linhas finas, cicatrizes de acne e uniformidade da pele.',
       approved_info:
-        'Protocolo conduzido após avaliação presencial criteriosa do tipo de pele, área facial e orientações de recuperação.',
+        'Protocolo a laser indicado para regiões faciais e corporais, definido após avaliação presencial criteriosa do tipo de pele, da área a ser tratada e das orientações de recuperação.',
       evaluation_guidance:
-        'Consulte a agenda e disponibilidade deste atendimento com nossa equipe.',
+        'Consulte a agenda e solicite sua avaliação presencial para aplicações faciais ou corporais pelo WhatsApp.',
       image_url: '/src/assets/images/svc_laser_co2_fracionado.jpg',
       image_kind: 'editorial',
       professional_id: 1,
@@ -219,14 +219,14 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
     {
       id: 7,
       slug: 'morpheus-8',
-      name: 'Morpheus8 Facial',
+      name: 'Morpheus8 Facial e Corporal',
       category: 'Estética Facial',
       short_description:
-        'Microagulhamento associado à radiofrequência para firmeza, estímulo de colágeno e melhora da textura facial.',
+        'Tecnologia de microagulhamento associado à radiofrequência (não é laser) aplicada em áreas faciais e corporais para estimular colágeno, firmeza e melhora da textura da pele.',
       approved_info:
-        'Tecnologia de microagulhamento e radiofrequência (não é laser) indicada após avaliação presencial individual junto à equipe da unidade.',
+        'Classificado como tecnologia de microagulhamento com radiofrequência fracionada para protocolos faciais e corporais, com indicação personalizada após avaliação presencial das áreas desejadas.',
       evaluation_guidance:
-        'Verifique a disponibilidade atual e agende sua avaliação pelo WhatsApp.',
+        'Verifique a disponibilidade atual e solicite sua avaliação presencial para protocolo facial ou corporal pelo WhatsApp.',
       image_url: '/src/assets/images/svc_morpheus_8_1796270316854.jpg',
       image_kind: 'editorial',
       professional_id: 1,
@@ -234,21 +234,21 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
       professional_role: 'Enfermeira esteticista',
       professional_registry: 'COREN-SP 223913',
       is_active: true,
-      is_featured: false,
+      is_featured: true,
       status: 'on_request',
       display_order: 7,
     },
     {
       id: 8,
-      slug: 'endolift-facial',
-      name: 'Endolift Facial',
+      slug: 'endolift-facial-e-corporal',
+      name: 'Endolift Facial e Corporal',
       category: 'Estética Facial',
       short_description:
-        'Protocolo facial minimamente invasivo com recurso tecnológico a laser para cuidar da firmeza e do contorno do rosto.',
+        'Protocolo minimamente invasivo com recurso tecnológico a laser para aplicações faciais e corporais, voltado ao cuidado da firmeza e do contorno da pele.',
       approved_info:
-        'Atendimento sujeito à avaliação presencial individualizada e confirmação de agenda técnica na unidade.',
+        'Atendimento para regiões faciais e corporais conduzido sob avaliação presencial individualizada e confirmação de agenda técnica na unidade.',
       evaluation_guidance:
-        'Consulte a disponibilidade de agenda e agende sua avaliação pelo WhatsApp.',
+        'Consulte a disponibilidade de agenda para aplicação facial ou corporal e agende sua avaliação pelo WhatsApp.',
       image_url: '/src/assets/images/svc_endolift_facial_1796270319053.jpg',
       image_kind: 'editorial',
       professional_id: 1,
@@ -370,15 +370,15 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
     },
     {
       id: 13,
-      slug: 'preenchimento-facial-e-labial',
-      name: 'Preenchimento facial e labial',
+      slug: 'preenchimento-facial-corporal-e-labial',
+      name: 'Preenchimento Facial, Corporal e Labial',
       category: 'Estética Facial',
       short_description:
-        'Valorização do contorno, dos lábios e reposição de volume.',
+        'Abordagem personalizada para valorização do contorno facial e dos lábios, além de reposição de volume e equilíbrio em regiões faciais e corporais.',
       approved_info:
-        'Cada procedimento é planejado em avaliação presencial considerando a anatomia facial, o equilíbrio das proporções e seus objetivos individuais — buscando resultados harmônicos e naturais.',
+        'Cada procedimento é planejado em avaliação presencial considerando a anatomia, o equilíbrio das proporções faciais, labiais ou corporais (incluindo glúteos) e os objetivos individuais — buscando resultados harmônicos e naturais.',
       evaluation_guidance:
-        'Agende sua avaliação presencial para definir um planejamento sob medida para o seu rosto.',
+        'Agende sua avaliação presencial para definir um planejamento sob medida para preenchimento facial, corporal ou labial.',
       image_url: '/src/assets/images/proc_preenchimento_labial_1796269656096.jpg',
       image_kind: 'editorial',
       professional_id: 1,
@@ -505,72 +505,6 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
       display_order: 20,
     },
     {
-      id: 21,
-      slug: 'morpheus8-corporal',
-      name: 'Morpheus8 Corporal',
-      category: 'Estética Corporal',
-      short_description:
-        'Tecnologia de microagulhamento e radiofrequência aplicada em áreas corporais para estimular colágeno e cuidar da firmeza e da textura da pele.',
-      approved_info:
-        'Tecnologia de microagulhamento e radiofrequência (não é laser), indicada após avaliação presencial das áreas corporais desejadas.',
-      evaluation_guidance:
-        'Consulte disponibilidade de agenda e solicite sua avaliação presencial.',
-      image_url: '/src/assets/images/svc_morpheus_8_1796270316854.jpg',
-      image_kind: 'editorial',
-      professional_id: 1,
-      professional_name: 'Dra. Ana Paula Nunes da Silva',
-      professional_role: 'Enfermeira esteticista',
-      professional_registry: 'COREN-SP 223913',
-      is_active: true,
-      is_featured: false,
-      status: 'on_request',
-      display_order: 21,
-    },
-    {
-      id: 22,
-      slug: 'endolift-corporal',
-      name: 'Endolift Corporal',
-      category: 'Estética Corporal',
-      short_description:
-        'Protocolo corporal minimamente invasivo conduzido sob avaliação individual para cuidar da firmeza e do contorno da pele.',
-      approved_info:
-        'A indicação técnica e a confirmação de agenda são feitas presencialmente pela equipe da unidade.',
-      evaluation_guidance:
-        'Solicite informações sobre disponibilidade pelo WhatsApp oficial.',
-      image_url: '/src/assets/images/svc_tecnologia_endolift.jpg',
-      image_kind: 'editorial',
-      professional_id: 1,
-      professional_name: 'Dra. Ana Paula Nunes da Silva',
-      professional_role: 'Enfermeira esteticista',
-      professional_registry: 'COREN-SP 223913',
-      is_active: true,
-      is_featured: false,
-      status: 'on_request',
-      display_order: 22,
-    },
-    {
-      id: 23,
-      slug: 'laser-co2-fracionado-corporal',
-      name: 'Laser CO₂ fracionado corporal',
-      category: 'Estética Corporal',
-      short_description:
-        'Tecnologia a laser voltada à renovação cutânea corporal, auxiliando na melhora gradual da textura e uniformidade da pele.',
-      approved_info:
-        'Protocolo planejado de forma criteriosa após avaliação presencial do tipo de pele e da região corporal.',
-      evaluation_guidance:
-        'Entre em contato para consultar disponibilidade e solicitar sua avaliação.',
-      image_url: '/src/assets/images/proc_laser_tecnologia_1796269659071.jpg',
-      image_kind: 'editorial',
-      professional_id: 1,
-      professional_name: 'Dra. Ana Paula Nunes da Silva',
-      professional_role: 'Enfermeira esteticista',
-      professional_registry: 'COREN-SP 223913',
-      is_active: true,
-      is_featured: false,
-      status: 'on_request',
-      display_order: 23,
-    },
-    {
       id: 24,
       slug: 'criolipolise',
       name: 'Criolipólise',
@@ -635,28 +569,6 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
       is_featured: false,
       status: 'on_request',
       display_order: 26,
-    },
-    {
-      id: 27,
-      slug: 'preenchimento-corporal-gluteos',
-      name: 'Preenchimento corporal e de glúteos',
-      category: 'Estética Corporal',
-      short_description:
-        'Abordagem personalizada para reposição de volume, contorno e equilíbrio corporal e glúteo com foco em naturalidade.',
-      approved_info:
-        'O planejamento das áreas e quantidades é definido individualmente em avaliação presencial na unidade.',
-      evaluation_guidance:
-        'Agende uma conversa de avaliação com nossa equipe para receber orientações específicas.',
-      image_url: '/src/assets/images/svc_harmonizacao_glutea_1796270317660.jpg',
-      image_kind: 'editorial',
-      professional_id: 1,
-      professional_name: 'Dra. Ana Paula Nunes da Silva',
-      professional_role: 'Enfermeira esteticista',
-      professional_registry: 'COREN-SP 223913',
-      is_active: true,
-      is_featured: false,
-      status: 'on_request',
-      display_order: 27,
     },
     {
       id: 28,
@@ -727,72 +639,6 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
     },
 
     // TECNOLOGIAS E EQUIPAMENTOS (Laser e Tecnologias)
-    {
-      id: 33,
-      slug: 'tecnologia-morpheus8',
-      name: 'Morpheus8',
-      category: 'Laser e Tecnologias',
-      short_description:
-        'Tecnologia de microagulhamento e radiofrequência (não é laser) voltada ao estímulo de colágeno, firmeza e melhora da textura facial e corporal.',
-      approved_info:
-        'Classificado como tecnologia de microagulhamento associado à radiofrequência fracionada, e não como laser. Protocolo definido após avaliação presencial na unidade.',
-      evaluation_guidance:
-        'Consulte disponibilidade de agenda e solicite sua avaliação pelo WhatsApp oficial.',
-      image_url: '/src/assets/images/svc_morpheus_8_1796270316854.jpg',
-      image_kind: 'editorial',
-      professional_id: null,
-      professional_name: null,
-      professional_role: null,
-      professional_registry: null,
-      is_active: true,
-      is_featured: true,
-      status: 'on_request',
-      display_order: 33,
-    },
-    {
-      id: 34,
-      slug: 'tecnologia-co2-fracionado',
-      name: 'CO₂ fracionado',
-      category: 'Laser e Tecnologias',
-      short_description:
-        'Plataforma a laser utilizada em protocolos de renovação cutânea definidos após avaliação.',
-      approved_info:
-        'Tecnologia operada segundo critérios de segurança e disponibilidade de agenda da unidade.',
-      evaluation_guidance:
-        'Consulte a disponibilidade atual desta tecnologia pelo WhatsApp oficial.',
-      image_url: '/src/assets/images/svc_tecnologia_co2.jpg',
-      image_kind: 'editorial',
-      professional_id: null,
-      professional_name: null,
-      professional_role: null,
-      professional_registry: null,
-      is_active: true,
-      is_featured: false,
-      status: 'on_request',
-      display_order: 34,
-    },
-    {
-      id: 35,
-      slug: 'tecnologia-endolift',
-      name: 'Endolift',
-      category: 'Laser e Tecnologias',
-      short_description:
-        'Recurso tecnológico a laser para protocolos estéticos minimamente invasivos sob avaliação.',
-      approved_info:
-        'Atendimento sujeito à avaliação presencial e confirmação de agenda técnica na unidade.',
-      evaluation_guidance:
-        'Solicite informações sobre disponibilidade e agende sua avaliação pelo WhatsApp.',
-      image_url: '/src/assets/images/svc_tecnologia_endolift.jpg',
-      image_kind: 'editorial',
-      professional_id: null,
-      professional_name: null,
-      professional_role: null,
-      professional_registry: null,
-      is_active: true,
-      is_featured: false,
-      status: 'on_request',
-      display_order: 35,
-    },
     {
       id: 37,
       slug: 'tecnologia-hidro',

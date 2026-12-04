@@ -4,7 +4,7 @@ import { TreatmentVisual } from '../components/MediaFrame.tsx';
 import { ImageRevealFrame, RevealBlock } from '../components/MotionReveal.tsx';
 import { TypewriterHeading } from '../components/TypewriterHeading.tsx';
 import {
-  getCategoryDisplayName,
+  getTreatmentCategoriesLabel,
   resolveBeforeAfterCategoryForTreatment,
 } from '../lib/categoryMedia.ts';
 import { buildDirectWhatsAppUrl } from '../lib/whatsapp.ts';
@@ -60,7 +60,7 @@ export function TreatmentDetailPage({
     );
   }
 
-  const displayCategoryName = getCategoryDisplayName(treatment.category);
+  const displayCategoryName = getTreatmentCategoriesLabel(treatment);
   const displayImageUrl = treatment.image_url;
   const beforeAfterCategory =
     resolveBeforeAfterCategoryForTreatment(treatment);

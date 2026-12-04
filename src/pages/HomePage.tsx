@@ -13,7 +13,8 @@ import { RevealBlock } from '../components/MotionReveal.tsx';
 import { TypewriterHeading } from '../components/TypewriterHeading.tsx';
 import {
   CATEGORY_SHOWCASE,
-  getCategoryDisplayName,
+  getTreatmentCategoriesLabel,
+  treatmentMatchesCategory,
 } from '../lib/categoryMedia.ts';
 import { buildDirectWhatsAppUrl } from '../lib/whatsapp.ts';
 import type {
@@ -238,8 +239,8 @@ export function HomePage({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                       {CATEGORY_SHOWCASE.map((item) => {
-                        const count = activeTreatments.filter(
-                          (t) => t.category === item.category
+                        const count = activeTreatments.filter((t) =>
+                          treatmentMatchesCategory(t, item.category)
                         ).length;
                         return (
                           <button
@@ -370,8 +371,8 @@ export function HomePage({
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
             {CATEGORY_SHOWCASE.map((item, idx) => {
-              const count = activeTreatments.filter(
-                (t) => t.category === item.category
+              const count = activeTreatments.filter((t) =>
+                treatmentMatchesCategory(t, item.category)
               ).length;
 
               return (
@@ -481,7 +482,7 @@ export function HomePage({
                   <div className="p-6 flex flex-col flex-1 justify-between gap-4">
                     <div>
                       <div className="flex items-center gap-2 text-xs text-[#524B47]">
-                        <span>{getCategoryDisplayName(treatment.category)}</span>
+                        <span>{getTreatmentCategoriesLabel(treatment)}</span>
                         <span aria-hidden="true">·</span>
                         <span>
                           {treatment.status === 'available'

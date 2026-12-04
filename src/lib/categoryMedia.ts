@@ -76,6 +76,45 @@ export function getCategoryDisplayName(
   );
 }
 
+const MULTI_CATEGORY_TREATMENT_MAP: Record<string, TreatmentCategory[]> = {
+  'laser-co2-fracionado': [
+    'Estética Facial',
+    'Estética Corporal',
+    'Laser e Tecnologias',
+  ],
+  'morpheus-8': [
+    'Estética Facial',
+    'Estética Corporal',
+    'Laser e Tecnologias',
+  ],
+  'endolift-facial-e-corporal': [
+    'Estética Facial',
+    'Estética Corporal',
+    'Laser e Tecnologias',
+  ],
+  'preenchimento-facial-corporal-e-labial': [
+    'Estética Facial',
+    'Estética Corporal',
+  ],
+};
+
+export function treatmentMatchesCategory(
+  treatment: Treatment,
+  selectedCategory: 'Todas' | TreatmentCategory
+): boolean {
+  if (selectedCategory === 'Todas') return true;
+  if (treatment.category === selectedCategory) return true;
+  const extraCategories = MULTI_CATEGORY_TREATMENT_MAP[treatment.slug];
+  return extraCategories ? extraCategories.includes(selectedCategory) : false;
+}
+
+export function getTreatmentCategoriesLabel(treatment: Treatment): string {
+  if (MULTI_CATEGORY_TREATMENT_MAP[treatment.slug]) {
+    return 'Estética Facial e Corporal';
+  }
+  return getCategoryDisplayName(treatment.category);
+}
+
 export type FacialSubGroup =
   | 'Limpeza e renovação da pele'
   | 'Firmeza, hidratação e harmonização';
@@ -91,13 +130,13 @@ const FACIAL_CLEANSE_RENEWAL_SLUGS = new Set([
 
 const FACIAL_FIRMNESS_HARMONIZATION_SLUGS = new Set([
   'morpheus-8',
-  'endolift-facial',
+  'endolift-facial-e-corporal',
   'fios-de-pdo',
   'jato-de-plasma',
   'bioestimuladores',
   'skinbooster',
   'toxina-botulinica',
-  'preenchimento-facial-e-labial',
+  'preenchimento-facial-corporal-e-labial',
 ]);
 
 export function resolveFacialSubGroup(slug: string): FacialSubGroup {
@@ -186,15 +225,6 @@ export function resolveBeforeAfterCategoryForTreatment(
     return 'Bioestimuladores';
   }
   if (
-    treatment.category === 'Estética Corporal' ||
-    slug.includes('corporal') ||
-    slug.includes('glute') ||
-    slug.includes('massagem') ||
-    slug.includes('drenagem')
-  ) {
-    return 'Estética corporal';
-  }
-  if (
     treatment.category === 'Laser e Tecnologias' ||
     slug.includes('laser') ||
     slug.includes('co2') ||
@@ -202,6 +232,15 @@ export function resolveBeforeAfterCategoryForTreatment(
     slug.includes('endolift')
   ) {
     return 'Tratamentos a laser';
+  }
+  if (
+    treatment.category === 'Estética Corporal' ||
+    slug.includes('corporal') ||
+    slug.includes('glute') ||
+    slug.includes('massagem') ||
+    slug.includes('drenagem')
+  ) {
+    return 'Estética corporal';
   }
   if (treatment.category === 'Odontologia') {
     return 'Procedimentos odontológicos';

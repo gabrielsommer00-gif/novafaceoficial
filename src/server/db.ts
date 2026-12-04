@@ -351,13 +351,36 @@ function migrateContentAndIdentity2026(): void {
     }
   });
 
-  // Remover procedimentos legados substituídos pela nova estrutura
+  // Migrar slugs unificados preservando histórico de solicitações
+  const treatmentSlugMigrationMap: Record<string, string> = {
+    'endolift-facial': 'endolift-facial-e-corporal',
+    'preenchimento-facial-e-labial': 'preenchimento-facial-corporal-e-labial',
+  };
+  Object.entries(treatmentSlugMigrationMap).forEach(([oldSlug, newSlug]) => {
+    const oldRow = db
+      .prepare('SELECT id FROM treatments WHERE slug = ?')
+      .get(oldSlug) as { id: number } | undefined;
+    const newRow = db
+      .prepare('SELECT id FROM treatments WHERE slug = ?')
+      .get(newSlug) as { id: number } | undefined;
+    if (oldRow && !newRow) {
+      db.prepare('UPDATE treatments SET slug = ? WHERE id = ?').run(
+        newSlug,
+        oldRow.id
+      );
+    }
+  });
+
+  // Remover procedimentos legados e duplicados substituídos pelos procedimentos unificados
   db.prepare(
     `DELETE FROM treatments
      WHERE slug IN (
        'tecnologia-fotona',
        'tecnologia-lavieen',
        'tecnologia-ipro',
+       'tecnologia-morpheus8',
+       'tecnologia-co2-fracionado',
+       'tecnologia-endolift',
        'ultraformer-hipro',
        'tratamento-capilar-mmp',
        'remocao-de-tatuagem',
@@ -365,6 +388,12 @@ function migrateContentAndIdentity2026(): void {
        'preenchimento-intimo',
        'massagem-intima',
        'depilacao-a-laser',
+       'morpheus8-corporal',
+       'endolift-corporal',
+       'laser-co2-fracionado-corporal',
+       'preenchimento-corporal-gluteos',
+       'endolift-facial',
+       'preenchimento-facial-e-labial',
        'harmonizacao-facial',
        'preenchimento',
        'preenchimento-labial',
@@ -412,22 +441,17 @@ function migrateContentAndIdentity2026(): void {
     'laser-lavieen',
     'laser-co2-fracionado',
     'morpheus-8',
-    'endolift-facial',
+    'endolift-facial-e-corporal',
     'fios-de-pdo',
     'jato-de-plasma',
     'bioestimuladores',
     'skinbooster',
     'toxina-botulinica',
-    'preenchimento-facial-e-labial',
+    'preenchimento-facial-corporal-e-labial',
     'massagem-pedras-quentes',
-    'morpheus8-corporal',
-    'endolift-corporal',
-    'laser-co2-fracionado-corporal',
     'laser-co2-fracionado-intimo',
     'harmonizacao-intima',
     'ozonioterapia',
-    'tecnologia-co2-fracionado',
-    'tecnologia-endolift',
     'extracao-de-siso',
     'facetas-em-resina',
     'restauracao-resina-composta',
@@ -500,7 +524,7 @@ function migrateContentAndIdentity2026(): void {
     db.prepare(
       `UPDATE treatments
        SET is_featured = 1
-       WHERE slug IN ('limpeza-de-pele-profunda', 'toxina-botulinica', 'preenchimento-facial-e-labial', 'tecnologia-morpheus8')`
+       WHERE slug IN ('limpeza-de-pele-profunda', 'toxina-botulinica', 'preenchimento-facial-corporal-e-labial', 'morpheus-8')`
     ).run();
   }
 }
