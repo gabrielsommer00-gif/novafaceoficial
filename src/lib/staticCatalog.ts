@@ -198,7 +198,7 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
       name: 'Laser CO₂ fracionado facial',
       category: 'Estética Facial',
       short_description:
-        'Renovação da pele, com foco em linhas finas, cicatrizes de acne e irregularidades na textura.',
+        'Renovação da pele facial a laser, com foco em linhas finas, cicatrizes de acne e irregularidades na textura.',
       approved_info:
         'Protocolo conduzido após avaliação presencial criteriosa do tipo de pele, área facial e orientações de recuperação.',
       evaluation_guidance:
@@ -219,14 +219,14 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
     {
       id: 7,
       slug: 'morpheus-8',
-      name: 'Morpheus8 facial',
+      name: 'Morpheus8 Facial',
       category: 'Estética Facial',
       short_description:
-        'Microagulhamento associado à radiofrequência.',
+        'Microagulhamento associado à radiofrequência para firmeza, estímulo de colágeno e melhora da textura facial.',
       approved_info:
         'Tecnologia de microagulhamento e radiofrequência (não é laser) indicada após avaliação presencial individual junto à equipe da unidade.',
       evaluation_guidance:
-        'Verifique a disponibilidade atual pelo WhatsApp oficial da NovaFace São Caetano do Sul.',
+        'Verifique a disponibilidade atual e agende sua avaliação pelo WhatsApp.',
       image_url: '/src/assets/images/svc_morpheus_8_1796270316854.jpg',
       image_kind: 'editorial',
       professional_id: 1,
@@ -240,6 +240,28 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
     },
     {
       id: 8,
+      slug: 'endolift-facial',
+      name: 'Endolift Facial',
+      category: 'Estética Facial',
+      short_description:
+        'Protocolo facial minimamente invasivo com recurso tecnológico a laser para cuidar da firmeza e do contorno do rosto.',
+      approved_info:
+        'Atendimento sujeito à avaliação presencial individualizada e confirmação de agenda técnica na unidade.',
+      evaluation_guidance:
+        'Consulte a disponibilidade de agenda e agende sua avaliação pelo WhatsApp.',
+      image_url: '/src/assets/images/svc_endolift_facial_1796270319053.jpg',
+      image_kind: 'editorial',
+      professional_id: 1,
+      professional_name: 'Dra. Ana Paula Nunes da Silva',
+      professional_role: 'Enfermeira esteticista',
+      professional_registry: 'COREN-SP 223913',
+      is_active: true,
+      is_featured: false,
+      status: 'on_request',
+      display_order: 8,
+    },
+    {
+      id: 44,
       slug: 'fios-de-pdo',
       name: 'Fios de PDO',
       category: 'Estética Facial',
@@ -334,7 +356,7 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
       approved_info:
         'A indicação dos pontos e da abordagem é definida em avaliação presencial, respeitando a dinâmica facial e a expressividade individual.',
       evaluation_guidance:
-        'Fale com a equipe NovaFace para consultar disponibilidade e agendar sua avaliação.',
+        'Consulte a disponibilidade de agenda e agende sua avaliação pelo WhatsApp.',
       image_url: '/src/assets/images/svc_toxina_botulinica.jpg',
       image_kind: 'editorial',
       professional_id: 1,
@@ -356,7 +378,7 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
       approved_info:
         'Cada procedimento é planejado em avaliação presencial considerando a anatomia facial, o equilíbrio das proporções e seus objetivos individuais — buscando resultados harmônicos e naturais.',
       evaluation_guidance:
-        'Agende sua avaliação na Nova Face para conversar com nossa equipe e definir um planejamento sob medida para o seu rosto.',
+        'Agende sua avaliação presencial para definir um planejamento sob medida para o seu rosto.',
       image_url: '/src/assets/images/proc_preenchimento_labial_1796269656096.jpg',
       image_kind: 'editorial',
       professional_id: 1,
@@ -447,7 +469,7 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
       approved_info:
         'Experiência de bem-estar corporal conduzida em ambiente acolhedor mediante agendamento prévio.',
       evaluation_guidance:
-        'Consulte a disponibilidade de horários pelo WhatsApp oficial da Nova Face.',
+        'Consulte a disponibilidade de horários e agende sua sessão pelo WhatsApp.',
       image_url: null,
       image_kind: 'none',
       professional_id: 1,
@@ -485,7 +507,7 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
     {
       id: 21,
       slug: 'morpheus8-corporal',
-      name: 'Morpheus8 corporal',
+      name: 'Morpheus8 Corporal',
       category: 'Estética Corporal',
       short_description:
         'Tecnologia de microagulhamento e radiofrequência aplicada em áreas corporais para estimular colágeno e cuidar da firmeza e da textura da pele.',
@@ -507,7 +529,7 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
     {
       id: 22,
       slug: 'endolift-corporal',
-      name: 'Endolift corporal',
+      name: 'Endolift Corporal',
       category: 'Estética Corporal',
       short_description:
         'Protocolo corporal minimamente invasivo conduzido sob avaliação individual para cuidar da firmeza e do contorno da pele.',
@@ -658,28 +680,6 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
       status: 'on_request',
       display_order: 28,
     },
-    {
-      id: 29,
-      slug: 'depilacao-a-laser',
-      name: 'Depilação a laser',
-      category: 'Estética Corporal',
-      short_description:
-        'Cuidado corporal com tecnologia a laser para maior praticidade e conforto no dia a dia.',
-      approved_info:
-        'Disponibilidade e orientações sobre áreas de aplicação são informadas pela equipe conforme a agenda da unidade.',
-      evaluation_guidance:
-        'Entre em contato pelo WhatsApp oficial para consultar disponibilidade.',
-      image_url: '/src/assets/images/svc_depilacao_laser.jpg',
-      image_kind: 'editorial',
-      professional_id: 1,
-      professional_name: 'Dra. Ana Paula Nunes da Silva',
-      professional_role: 'Enfermeira esteticista',
-      professional_registry: 'COREN-SP 223913',
-      is_active: true,
-      is_featured: false,
-      status: 'on_request',
-      display_order: 29,
-    },
     // Estética íntima
     {
       id: 30,
@@ -687,7 +687,7 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
       name: 'Laser CO₂ fracionado íntimo',
       category: 'Estética Corporal',
       short_description:
-        'Atendimento reservado com tecnologia a laser para cuidado e renovação da região íntima, indicado em avaliação presencial.',
+        'Tecnologia a laser para cuidado e renovação da região íntima, conduzida com privacidade após avaliação presencial.',
       approved_info:
         'Conduzido com acolhimento, privacidade e avaliação prévia realizada por profissional habilitado.',
       evaluation_guidance:
@@ -704,34 +704,12 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
       display_order: 30,
     },
     {
-      id: 31,
-      slug: 'preenchimento-intimo',
-      name: 'Preenchimento íntimo',
-      category: 'Estética Corporal',
-      short_description:
-        'Procedimento conduzido com total privacidade para cuidado estético, volume e conforto da região íntima após avaliação individual.',
-      approved_info:
-        'Atendimento realizado com discrição, respeito e planejamento individual em consulta presencial.',
-      evaluation_guidance:
-        'Entre em contato pelo WhatsApp oficial para agendar uma avaliação reservada.',
-      image_url: null,
-      image_kind: 'none',
-      professional_id: 1,
-      professional_name: 'Dra. Ana Paula Nunes da Silva',
-      professional_role: 'Enfermeira esteticista',
-      professional_registry: 'COREN-SP 223913',
-      is_active: true,
-      is_featured: false,
-      status: 'on_request',
-      display_order: 31,
-    },
-    {
       id: 32,
       slug: 'harmonizacao-intima',
       name: 'Harmonização íntima feminina e masculina',
       category: 'Estética Corporal',
       short_description:
-        'Atendimento reservado e acolhedor voltado ao conforto, autoestima e cuidado estético íntimo.',
+        'Harmonização íntima feminina e masculina voltada ao conforto, autoestima e cuidado estético íntimo em ambiente acolhedor e reservado.',
       approved_info:
         'Realizado com total privacidade e respeito, mediante avaliação presencial prévia com profissional responsável.',
       evaluation_guidance:
@@ -803,7 +781,7 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
       approved_info:
         'Atendimento sujeito à avaliação presencial e confirmação de agenda técnica na unidade.',
       evaluation_guidance:
-        'Solicite informações sobre disponibilidade junto à equipe NovaFace.',
+        'Solicite informações sobre disponibilidade e agende sua avaliação pelo WhatsApp.',
       image_url: '/src/assets/images/svc_tecnologia_endolift.jpg',
       image_kind: 'editorial',
       professional_id: null,

@@ -67,7 +67,7 @@ const CORPORAL_SUBGROUPS: Array<{
   {
     key: 'Estética íntima',
     description:
-      'Procedimentos realizados com discrição, orientação técnica clara e respeito às necessidades individuais.',
+      'Laser CO₂ fracionado íntimo e harmonização íntima realizados com discrição, orientação técnica clara e respeito às necessidades individuais.',
   },
 ];
 
@@ -365,7 +365,7 @@ export function TreatmentsPage({
                     <div className="pb-3 border-b border-[#C4611D]/18 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                       <div>
                         <p className="text-[11px] uppercase tracking-[0.2em] text-[#9F4C14] font-semibold">
-                          Estética Corporal e Íntima
+                          Estética Corporal
                         </p>
                         <h2 className="mt-1 font-serif text-2xl sm:text-3xl text-[#0B0B0B]">
                           {group.key}

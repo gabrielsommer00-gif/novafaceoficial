@@ -362,11 +362,13 @@ function migrateContentAndIdentity2026(): void {
        'tratamento-capilar-mmp',
        'remocao-de-tatuagem',
        'remocao-de-tatuagem-a-laser',
+       'preenchimento-intimo',
+       'massagem-intima',
+       'depilacao-a-laser',
        'harmonizacao-facial',
        'preenchimento',
        'preenchimento-labial',
-       'botox-regioes-olhos-testa',
-       'endolift-facial'
+       'botox-regioes-olhos-testa'
      )
      OR category = 'Remoção e Cuidados'`
   ).run();
@@ -410,15 +412,22 @@ function migrateContentAndIdentity2026(): void {
     'laser-lavieen',
     'laser-co2-fracionado',
     'morpheus-8',
+    'endolift-facial',
     'fios-de-pdo',
     'jato-de-plasma',
     'bioestimuladores',
     'skinbooster',
     'toxina-botulinica',
     'preenchimento-facial-e-labial',
+    'massagem-pedras-quentes',
+    'morpheus8-corporal',
+    'endolift-corporal',
     'laser-co2-fracionado-corporal',
+    'laser-co2-fracionado-intimo',
+    'harmonizacao-intima',
     'ozonioterapia',
     'tecnologia-co2-fracionado',
+    'tecnologia-endolift',
     'extracao-de-siso',
     'facetas-em-resina',
     'restauracao-resina-composta',

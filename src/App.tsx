@@ -37,6 +37,7 @@ function getQueryCategory(): 'Todas' | TreatmentCategory {
   }
   const aliases: Record<string, TreatmentCategory> = {
     'Beleza Facial': 'Estética Facial',
+    'Estética Corporal': 'Estética Corporal',
     'Estética Corporal e Íntima': 'Estética Corporal',
     'Tecnologias e Equipamentos': 'Laser e Tecnologias',
   };

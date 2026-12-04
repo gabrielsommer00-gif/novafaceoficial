@@ -41,9 +41,9 @@ const PILLARS = [
   },
   {
     index: '02',
-    title: 'Estética Corporal e Íntima',
+    title: 'Estética Corporal',
     description:
-      'Massagens para relaxar e tratamentos corporais e íntimos com foco em firmeza, contorno, conforto e cuidado individualizado.',
+      'Procedimentos para cuidar da pele, da firmeza e do contorno corporal. Na avaliação, conversamos sobre seus objetivos, explicamos as opções e orientamos os cuidados de cada procedimento.',
   },
   {
     index: '03',
@@ -183,7 +183,7 @@ export function HomePage({
               >
                 <span>Estética Facial</span>
                 <span aria-hidden="true">·</span>
-                <span>Estética Corporal e Íntima</span>
+                <span>Estética Corporal</span>
                 <span aria-hidden="true">·</span>
                 <span>Tecnologias e Equipamentos</span>
                 <span aria-hidden="true">·</span>

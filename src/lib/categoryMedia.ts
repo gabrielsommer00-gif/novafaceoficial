@@ -29,11 +29,11 @@ export const CATEGORY_SHOWCASE: CategoryShowcaseMeta[] = [
   },
   {
     category: 'Estética Corporal',
-    displayName: 'Estética Corporal e Íntima',
+    displayName: 'Estética Corporal',
     index: '02',
     tagline: 'Massagens, cuidados corporais e estética íntima',
     description:
-      'Na Nova Face, você encontra massagens para relaxar e procedimentos para cuidar da pele, da firmeza e do contorno corporal. Na avaliação, conversamos sobre seus objetivos, explicamos as opções e orientamos os cuidados de cada procedimento.',
+      'Procedimentos para cuidar da pele, da firmeza e do contorno corporal. Na avaliação, conversamos sobre seus objetivos, explicamos as opções e orientamos os cuidados de cada procedimento.',
     imageUrl: '/src/assets/images/cat_estetica_corporal.jpg',
     accentLabel: 'Equilíbrio & Bem-Estar',
     defaultBeforeAfterCategory: 'Estética corporal',
@@ -63,7 +63,7 @@ export const CATEGORY_SHOWCASE: CategoryShowcaseMeta[] = [
 
 export const CATEGORY_DISPLAY_MAP: Record<TreatmentCategory, string> = {
   'Estética Facial': 'Estética Facial',
-  'Estética Corporal': 'Estética Corporal e Íntima',
+  'Estética Corporal': 'Estética Corporal',
   'Laser e Tecnologias': 'Tecnologias e Equipamentos',
   Odontologia: 'Odontologia',
 };
@@ -91,6 +91,7 @@ const FACIAL_CLEANSE_RENEWAL_SLUGS = new Set([
 
 const FACIAL_FIRMNESS_HARMONIZATION_SLUGS = new Set([
   'morpheus-8',
+  'endolift-facial',
   'fios-de-pdo',
   'jato-de-plasma',
   'bioestimuladores',
@@ -133,7 +134,6 @@ const CORPORAL_MASSAGE_SLUGS = new Set([
 
 const CORPORAL_INTIMATE_SLUGS = new Set([
   'laser-co2-fracionado-intimo',
-  'preenchimento-intimo',
   'harmonizacao-intima',
 ]);
 
