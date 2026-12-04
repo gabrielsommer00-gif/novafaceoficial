@@ -10,7 +10,6 @@ import { useRef } from 'react';
 import { BeforeAfterSection } from '../components/BeforeAfterSection.tsx';
 import { TreatmentVisual } from '../components/MediaFrame.tsx';
 import { RevealBlock } from '../components/MotionReveal.tsx';
-import { NovaFaceLogo } from '../components/NovaFaceLogo.tsx';
 import { TypewriterHeading } from '../components/TypewriterHeading.tsx';
 import {
   CATEGORY_SHOWCASE,
@@ -36,9 +35,9 @@ interface HomePageProps {
 const PILLARS = [
   {
     index: '01',
-    title: 'Beleza Facial',
+    title: 'Estética Facial',
     description:
-      'Da limpeza de pele aos tratamentos com laser, Morpheus8 e harmonização facial, com indicação personalizada para luminosidade, textura e firmeza.',
+      'Da limpeza de pele à harmonização facial, com indicação personalizada para luminosidade, textura, firmeza e hidratação.',
   },
   {
     index: '02',
@@ -123,39 +122,7 @@ export function HomePage({
           className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(202,246,233,0.45)_0%,rgba(248,207,211,0.38)_42%,transparent_76%)] blur-2xl"
         />
 
-        <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6 pt-8 pb-14 sm:pt-10 sm:pb-20">
-          {/* APRESENTAÇÃO CENTRALIZADA E DESTACADA DA LOGOMARCA OFICIAL */}
-          <motion.div
-            initial={
-              prefersReduced
-                ? { opacity: 1, scale: 1 }
-                : { opacity: 0, scale: 0.9 }
-            }
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col items-center text-center pb-8 sm:pb-12"
-          >
-            <div className="relative inline-flex items-center justify-center px-7 py-5 sm:px-10 sm:py-7 rounded-3xl bg-[#FCF8F6]/92 backdrop-blur-sm border border-[#C4611D]/35 shadow-[0_18px_46px_-18px_rgba(11,11,11,0.16)]">
-              <NovaFaceLogo
-                logoUrl={settings.logo_url}
-                size="hero"
-                showWordmark={false}
-              />
-            </div>
-
-            <div className="mt-4 space-y-1">
-              <TypewriterHeading
-                as="h2"
-                text={settings.clinic_name}
-                speedMs={40}
-                className="font-serif text-2xl sm:text-3xl tracking-tight text-[#0B0B0B]"
-              />
-              <p className="text-xs uppercase tracking-[0.24em] text-[#524B47] font-medium">
-                Natural Beauty Technology · {settings.unit_label}
-              </p>
-            </div>
-          </motion.div>
-
+        <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
           {/* COMPOSIÇÃO PRINCIPAL COM CAMADAS E PROFUNDIDADE */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center">
@@ -214,7 +181,7 @@ export function HomePage({
                 transition={{ duration: 0.7, delay: 0.55 }}
                 className="mt-9 pt-6 border-t border-[#C4611D]/18 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#524B47]"
               >
-                <span>Beleza Facial</span>
+                <span>Estética Facial</span>
                 <span aria-hidden="true">·</span>
                 <span>Estética Corporal e Íntima</span>
                 <span aria-hidden="true">·</span>
@@ -606,7 +573,7 @@ export function HomePage({
             </div>
           </RevealBlock>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
             {professionals.map((prof, idx) => {
               const initials = prof.name
                 .replace(/^(Dra\.|Dr\.)\s*/i, '')
@@ -654,7 +621,7 @@ export function HomePage({
                       </p>
 
                       {prof.bio && (
-                        <p className="mt-2 text-sm text-[#524B47] leading-relaxed">
+                        <p className="mt-2 text-sm text-[#524B47] leading-relaxed whitespace-pre-line">
                           {prof.bio}
                         </p>
                       )}

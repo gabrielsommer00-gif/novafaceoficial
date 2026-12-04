@@ -265,33 +265,115 @@ function migrateContentAndIdentity2026(): void {
         OR image_url LIKE '%space_%'`
   ).run();
 
-  // Remover Fotona, Lavieen e Remoção e Cuidados / Remoção de tatuagem
+  // Sincronizar os 4 profissionais oficiais (preservando fotografias autorizadas enviadas pelo painel)
+  const slugMigrationMap: Record<string, string> = {
+    'dra-ana-nunes': 'dra-ana-paula-nunes-da-silva',
+  };
+  Object.entries(slugMigrationMap).forEach(([oldSlug, newSlug]) => {
+    const oldRow = db
+      .prepare('SELECT id FROM professionals WHERE slug = ?')
+      .get(oldSlug) as { id: number } | undefined;
+    const newRow = db
+      .prepare('SELECT id FROM professionals WHERE slug = ?')
+      .get(newSlug) as { id: number } | undefined;
+    if (oldRow && !newRow) {
+      db.prepare('UPDATE professionals SET slug = ? WHERE id = ?').run(
+        newSlug,
+        oldRow.id
+      );
+    }
+  });
+
+  const findProfBySlug = db.prepare(
+    'SELECT id, registry, photo_url FROM professionals WHERE slug = ?'
+  );
+  const insertProf = db.prepare(`
+    INSERT INTO professionals (slug, name, role_title, registry, specialty_area, bio, photo_url, is_active, display_order)
+    VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?)
+  `);
+  const updateProf = db.prepare(`
+    UPDATE professionals
+    SET name = ?, role_title = ?, registry = ?, specialty_area = ?, bio = ?, is_active = 1, display_order = ?
+    WHERE id = ?
+  `);
+
+  const profIdByCatalogId = new Map<number, number>();
+  STATIC_PUBLIC_BOOTSTRAP.professionals.forEach((p) => {
+    const existingProf = findProfBySlug.get(p.slug) as
+      | { id: number; registry: string; photo_url: string | null }
+      | undefined;
+
+    if (!existingProf) {
+      const res = insertProf.run(
+        p.slug,
+        p.name,
+        p.role_title,
+        p.registry,
+        p.specialty_area,
+        p.bio,
+        p.photo_url,
+        p.display_order
+      );
+      profIdByCatalogId.set(p.id, Number(res.lastInsertRowid));
+    } else {
+      // Remove registro fictício/desatualizado anterior (ex.: CRO-SP 138750) caso exista, mantendo registro real preenchido posteriormente
+      const resolvedRegistry = p.registry
+        ? p.registry
+        : existingProf.registry === 'CRO-SP 138750'
+          ? ''
+          : existingProf.registry;
+
+      updateProf.run(
+        p.name,
+        p.role_title,
+        resolvedRegistry,
+        p.specialty_area,
+        p.bio,
+        p.display_order,
+        existingProf.id
+      );
+      profIdByCatalogId.set(p.id, existingProf.id);
+    }
+  });
+
+  // Remover procedimentos legados substituídos pela nova estrutura
   db.prepare(
     `DELETE FROM treatments
-     WHERE slug IN ('tecnologia-fotona', 'tecnologia-lavieen', 'remocao-de-tatuagem')
-        OR category = 'Remoção e Cuidados'`
+     WHERE slug IN (
+       'tecnologia-fotona',
+       'tecnologia-lavieen',
+       'remocao-de-tatuagem',
+       'harmonizacao-facial',
+       'preenchimento',
+       'preenchimento-labial',
+       'botox-regioes-olhos-testa',
+       'fios-de-pdo',
+       'endolift-facial'
+     )
+     OR category = 'Remoção e Cuidados'`
   ).run();
 
   // Sincronizar procedimentos atualizados e novos procedimentos a partir do catálogo oficial
   const findBySlug = db.prepare(
-    'SELECT id, image_kind, image_url FROM treatments WHERE slug = ?'
+    'SELECT id, image_kind, image_url, professional_id FROM treatments WHERE slug = ?'
   );
 
   const insertTreatment = db.prepare(`
     INSERT INTO treatments (
       slug, name, category, short_description, approved_info, evaluation_guidance,
       image_url, image_kind, professional_id, is_active, is_featured, status, display_order
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?)
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
-  const updateOrder = db.prepare(
-    'UPDATE treatments SET display_order = ? WHERE id = ?'
+  const updateOrderAndProf = db.prepare(
+    'UPDATE treatments SET display_order = ?, professional_id = COALESCE(professional_id, ?) WHERE id = ?'
   );
 
   const updateCopyAndMeta = db.prepare(`
     UPDATE treatments
     SET name = ?, category = ?, short_description = ?, approved_info = ?,
-        evaluation_guidance = ?, status = ?, display_order = ?
+        evaluation_guidance = ?, status = ?, is_featured = ?, display_order = ?,
+        professional_id = ?
     WHERE id = ?
   `);
 
@@ -301,18 +383,45 @@ function migrateContentAndIdentity2026(): void {
     WHERE id = ? AND image_kind != 'authorized_photo'
   `);
 
-  // Slugs com textos e posicionamentos explicitamente atualizados nesta versão
+  // Slugs com textos e posicionamentos explicitamente sincronizados nesta versão
   const slugsToSyncCopy = new Set([
-    'preenchimento-labial',
-    'morpheus-8',
+    'limpeza-de-pele-profunda',
+    'peeling-facial',
+    'peeling-de-hollywood',
+    'microagulhamento-facial',
+    'laser-lavieen',
     'laser-co2-fracionado',
+    'morpheus-8',
+    'ultraformer-hipro',
+    'jato-de-plasma',
+    'bioestimuladores',
+    'skinbooster',
+    'toxina-botulinica',
+    'preenchimento-facial-e-labial',
+    'tratamento-capilar-mmp',
+    'remocao-de-tatuagem-a-laser',
+    'laser-co2-fracionado-corporal',
     'ozonioterapia',
     'tecnologia-co2-fracionado',
+    'extracao-de-siso',
+    'facetas-em-resina',
+    'restauracao-resina-composta',
+    'implante-dentario',
   ]);
 
   STATIC_PUBLIC_BOOTSTRAP.treatments.forEach((t, idx) => {
+    const resolvedProfId =
+      t.professional_id !== null
+        ? (profIdByCatalogId.get(t.professional_id) ?? null)
+        : null;
+
     const existing = findBySlug.get(t.slug) as
-      | { id: number; image_kind: string; image_url: string | null }
+      | {
+          id: number;
+          image_kind: string;
+          image_url: string | null;
+          professional_id: number | null;
+        }
       | undefined;
 
     if (!existing) {
@@ -325,6 +434,7 @@ function migrateContentAndIdentity2026(): void {
         t.evaluation_guidance,
         t.image_url,
         t.image_kind,
+        resolvedProfId,
         t.is_active ? 1 : 0,
         t.is_featured ? 1 : 0,
         t.status,
@@ -339,11 +449,13 @@ function migrateContentAndIdentity2026(): void {
           t.approved_info,
           t.evaluation_guidance,
           t.status,
+          t.is_featured ? 1 : 0,
           idx + 1,
+          resolvedProfId,
           existing.id
         );
       } else {
-        updateOrder.run(idx + 1, existing.id);
+        updateOrderAndProf.run(idx + 1, resolvedProfId, existing.id);
       }
 
       if (t.image_url && existing.image_kind !== 'authorized_photo') {
@@ -352,7 +464,7 @@ function migrateContentAndIdentity2026(): void {
     }
   });
 
-  // Garantir destaques válidos na Home após remoção de Fotona e Remoção de tatuagem
+  // Garantir destaques válidos na Home
   const featuredCount = db
     .prepare(
       'SELECT COUNT(*) as total FROM treatments WHERE is_active = 1 AND is_featured = 1'
@@ -363,7 +475,7 @@ function migrateContentAndIdentity2026(): void {
     db.prepare(
       `UPDATE treatments
        SET is_featured = 1
-       WHERE slug IN ('limpeza-de-pele-profunda', 'tecnologia-morpheus8')`
+       WHERE slug IN ('limpeza-de-pele-profunda', 'toxina-botulinica', 'preenchimento-facial-e-labial', 'tecnologia-morpheus8')`
     ).run();
   }
 }

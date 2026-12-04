@@ -145,6 +145,61 @@
   }
 }
 
+/* 2-second initial Splash Screen metallic copper reflection */
+.nf-splash-sheen-layer {
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.nf-splash-sheen-band {
+  position: absolute;
+  inset: -35% -55%;
+  background: linear-gradient(
+    118deg,
+    transparent 0%,
+    transparent 34%,
+    rgba(196, 97, 29, 0.22) 42%,
+    rgba(224, 135, 75, 0.55) 47%,
+    rgba(255, 248, 242, 0.92) 50%,
+    rgba(196, 97, 29, 0.52) 54%,
+    rgba(224, 135, 75, 0.18) 60%,
+    transparent 68%,
+    transparent 100%
+  );
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: translate3d(-130%, -10%, 0);
+  animation: nf-splash-sheen 1.45s cubic-bezier(0.22, 0.61, 0.36, 1) 0.12s forwards;
+}
+
+@keyframes nf-splash-sheen {
+  0% {
+    opacity: 0;
+    transform: translate3d(-130%, -10%, 0);
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(130%, 10%, 0);
+  }
+}
+
+@keyframes nf-splash-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 /* Minimalist vector syringes falling gently — GPU compositor only (transform + opacity) */
 @keyframes nf-syringe-fall-a {
   0% {

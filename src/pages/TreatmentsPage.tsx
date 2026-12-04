@@ -8,7 +8,9 @@ import {
   CATEGORY_SHOWCASE,
   getCategoryDisplayName,
   resolveCorporalSubGroup,
+  resolveFacialSubGroup,
   type CorporalSubGroup,
+  type FacialSubGroup,
 } from '../lib/categoryMedia.ts';
 import type {
   BeforeAfterCase,
@@ -30,6 +32,27 @@ const CATEGORIES: Array<'Todas' | TreatmentCategory> = [
   'Estética Corporal',
   'Laser e Tecnologias',
   'Odontologia',
+];
+
+const FACIAL_SUBGROUPS: Array<{
+  key: FacialSubGroup;
+  description: string;
+}> = [
+  {
+    key: 'Limpeza e renovação da pele',
+    description:
+      'Cuidados voltados à higienização profunda, textura, luminosidade e uniformidade do tom da pele.',
+  },
+  {
+    key: 'Firmeza, hidratação e harmonização',
+    description:
+      'Procedimentos planejados para sustentação, viço, suavização de linhas de expressão, contorno e volume com naturalidade.',
+  },
+  {
+    key: 'Outros procedimentos',
+    description:
+      'Atendimentos específicos avaliados de forma individualizada conforme região e características de cada paciente.',
+  },
 ];
 
 const CORPORAL_SUBGROUPS: Array<{
@@ -76,12 +99,22 @@ export function TreatmentsPage({
       const catMatch =
         selectedCategory === 'Todas' || t.category === selectedCategory;
       const displayCategory = getCategoryDisplayName(t.category).toLowerCase();
+      const subGroup =
+        t.category === 'Estética Facial'
+          ? resolveFacialSubGroup(t.slug).toLowerCase()
+          : t.category === 'Estética Corporal'
+            ? resolveCorporalSubGroup(t.slug).toLowerCase()
+            : '';
+      const profName = (t.professional_name || '').toLowerCase();
       const textMatch =
         !q ||
         t.name.toLowerCase().includes(q) ||
         t.short_description.toLowerCase().includes(q) ||
+        t.approved_info.toLowerCase().includes(q) ||
         t.category.toLowerCase().includes(q) ||
-        displayCategory.includes(q);
+        displayCategory.includes(q) ||
+        subGroup.includes(q) ||
+        profName.includes(q);
       return catMatch && textMatch;
     });
   }, [activeList, selectedCategory, query]);
@@ -103,6 +136,8 @@ export function TreatmentsPage({
     return { treatment: t, displayImg };
   });
 
+  const showFacialSubgroups =
+    selectedCategory === 'Estética Facial' && query.trim() === '';
   const showCorporalSubgroups =
     selectedCategory === 'Estética Corporal' && query.trim() === '';
 
@@ -295,6 +330,43 @@ export function TreatmentsPage({
               >
                 Limpar filtros
               </button>
+            </div>
+          ) : showFacialSubgroups ? (
+            <div className="mt-8 space-y-12">
+              {FACIAL_SUBGROUPS.map((group) => {
+                const items = resolvedFiltered.filter(
+                  ({ treatment }) =>
+                    resolveFacialSubGroup(treatment.slug) === group.key
+                );
+                if (items.length === 0) return null;
+                return (
+                  <div key={group.key} className="space-y-5">
+                    <div className="pb-3 border-b border-[#C4611D]/18 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                      <div>
+                        <p className="text-[11px] uppercase tracking-[0.2em] text-[#9F4C14] font-semibold">
+                          Estética Facial
+                        </p>
+                        <h2 className="mt-1 font-serif text-2xl sm:text-3xl text-[#0B0B0B]">
+                          {group.key}
+                        </h2>
+                        <p className="mt-1 text-sm text-[#524B47]">
+                          {group.description}
+                        </p>
+                      </div>
+                      <span className="text-xs text-[#524B47] tabular-nums whitespace-nowrap">
+                        {items.length}{' '}
+                        {items.length === 1 ? 'procedimento' : 'procedimentos'}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {items.map(({ treatment, displayImg }, idx) =>
+                        renderTreatmentCard(treatment, displayImg, idx)
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           ) : showCorporalSubgroups ? (
             <div className="mt-8 space-y-12">

@@ -739,7 +739,7 @@ app.post('/api/admin/professionals', requireAdmin, (req, res) => {
       role_title.slice(0, 120),
       registry.slice(0, 60),
       specialty_area.slice(0, 120),
-      bio.slice(0, 500),
+      bio.slice(0, 1200),
       photo_url,
       is_active,
       maxOrder.maxOrd + 1
@@ -784,7 +784,7 @@ app.put('/api/admin/professionals/:id', requireAdmin, (req, res) => {
       : String(existing.specialty_area);
   const bio =
     typeof b.bio === 'string'
-      ? b.bio.trim().slice(0, 500)
+      ? b.bio.trim().slice(0, 1200)
       : String(existing.bio ?? '');
   const photo_url =
     b.photo_url === null

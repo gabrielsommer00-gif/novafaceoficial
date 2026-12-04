@@ -166,7 +166,7 @@ export function ContactPage({ settings, onOpenEvaluation }: ContactPageProps) {
                       Avaliação presencial:
                     </strong>{' '}
                     converse sobre seus objetivos para receber indicação técnica
-                    personalizada em Beleza Facial, Estética Corporal e Íntima,
+                    personalizada em Estética Facial, Estética Corporal e Íntima,
                     Tecnologias ou Odontologia.
                   </p>
                   <p className="text-xs text-[#F8CFD3]">

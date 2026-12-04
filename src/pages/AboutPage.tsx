@@ -43,7 +43,7 @@ export function AboutPage({
               Cada pessoa carrega uma história, expressões e desejos próprios.
               Por isso, nosso compromisso na unidade {settings.unit_label} é
               oferecer uma escuta atenta, orientação transparente e cuidado
-              contínuo em beleza facial, estética corporal e íntima, tecnologias e
+              contínuo em estética facial, estética corporal e íntima, tecnologias e
               equipamentos, saúde, bem-estar e odontologia.
             </p>
           </RevealBlock>

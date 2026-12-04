@@ -1548,7 +1548,7 @@ export function AdminDashboardPage({
 
                     <div>
                       <label className="block text-xs font-medium mb-1">
-                        Registro profissional (quando aplicável)
+                        Registro profissional (COREN / CRO — quando informado)
                       </label>
                       <input
                         type="text"
@@ -1559,7 +1559,7 @@ export function AdminDashboardPage({
                             registry: e.target.value,
                           })
                         }
-                        placeholder="Ex: CRO-SP 41554"
+                        placeholder="Ex: CRO-SP 41554 ou COREN-SP 223913"
                         className="w-full px-3 py-2 rounded-md border border-[#0B0B0B]/20 text-sm"
                       />
                     </div>
@@ -1588,7 +1588,7 @@ export function AdminDashboardPage({
                       Apresentação profissional
                     </label>
                     <textarea
-                      rows={2}
+                      rows={4}
                       value={editingProf.bio || ''}
                       onChange={(e) =>
                         setEditingProf({ ...editingProf, bio: e.target.value })

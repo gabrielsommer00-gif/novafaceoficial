@@ -39,7 +39,7 @@ export function SpecialistsPage({
           </div>
         </RevealBlock>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
           {activeProfs.map((prof, idx) => {
             const linkedTreatments = treatments.filter(
               (t) => t.is_active && t.professional_id === prof.id
@@ -57,7 +57,7 @@ export function SpecialistsPage({
               <RevealBlock key={prof.id} delay={idx * 0.08}>
                 <article className="h-full flex flex-col justify-between rounded-2xl border border-[#C4611D]/18 bg-[#FCF8F6]/94 backdrop-blur-xs overflow-hidden nf-depth-card">
                   <div>
-                    <div className="aspect-[4/3] bg-gradient-to-br from-[#F5E8E2] via-[#FCF8F6] to-[#F8CFD3]/70 border-b border-[#C4611D]/16 flex items-center justify-center overflow-hidden">
+                    <div className="aspect-[16/10] bg-gradient-to-br from-[#F5E8E2] via-[#FCF8F6] to-[#F8CFD3]/70 border-b border-[#C4611D]/16 flex items-center justify-center overflow-hidden">
                       {prof.photo_url ? (
                         <img
                           src={prof.photo_url}
@@ -73,14 +73,13 @@ export function SpecialistsPage({
                             </span>
                           </div>
                           <p className="mt-3 text-xs text-[#524B47]">
-                            Identificação institucional · Equipe habilitada
-                            NovaFace
+                            Espaço reservado para fotografia real do profissional
                           </p>
                         </div>
                       )}
                     </div>
 
-                    <div className="p-6 space-y-3">
+                    <div className="p-6 sm:p-7 space-y-3">
                       <div>
                         <p className="text-xs text-[#524B47]">
                           {prof.role_title}
@@ -98,7 +97,7 @@ export function SpecialistsPage({
                       </p>
 
                       {prof.bio && (
-                        <p className="text-sm text-[#524B47] leading-relaxed">
+                        <p className="text-sm text-[#524B47] leading-relaxed whitespace-pre-line">
                           {prof.bio}
                         </p>
                       )}
@@ -106,9 +105,15 @@ export function SpecialistsPage({
                       {linkedTreatments.length > 0 && (
                         <div className="pt-3 border-t border-[#C4611D]/14">
                           <p className="text-xs font-medium text-[#0B0B0B]">
-                            Procedimentos vinculados:
+                            Procedimentos relacionados:
                           </p>
-                          <ul className="mt-2 space-y-1.5">
+                          <ul
+                            className={`mt-2 gap-x-4 gap-y-1.5 ${
+                              linkedTreatments.length > 6
+                                ? 'grid grid-cols-1 sm:grid-cols-2'
+                                : 'space-y-1.5'
+                            }`}
+                          >
                             {linkedTreatments.map((t) => (
                               <li key={t.id}>
                                 <button
@@ -128,7 +133,7 @@ export function SpecialistsPage({
                     </div>
                   </div>
 
-                  <div className="px-6 pb-6">
+                  <div className="px-6 sm:px-7 pb-6">
                     <button
                       type="button"
                       onClick={() =>

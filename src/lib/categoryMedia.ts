@@ -18,13 +18,13 @@ export interface CategoryShowcaseMeta {
 export const CATEGORY_SHOWCASE: CategoryShowcaseMeta[] = [
   {
     category: 'Estética Facial',
-    displayName: 'Beleza Facial',
+    displayName: 'Estética Facial',
     index: '01',
-    tagline: 'Avaliação individual, luminosidade, textura e firmeza',
+    tagline: 'Limpeza e renovação da pele, firmeza, hidratação e harmonização',
     description:
-      'Da limpeza de pele aos tratamentos com laser, na Nova Face o cuidado começa com uma avaliação. Nossa equipe orienta a escolha do procedimento de acordo com seu tipo de pele e com o que você deseja melhorar, como luminosidade, textura ou firmeza.',
+      'Na Nova Face, o cuidado começa com uma avaliação da sua pele e uma conversa sobre o que você deseja melhorar. Da limpeza de pele à harmonização facial, nossa equipe orienta a escolha do procedimento de acordo com suas características e seus objetivos.',
     imageUrl: '/src/assets/images/cat_estetica_facial.jpg',
-    accentLabel: 'Harmonia & Naturalidade',
+    accentLabel: 'Cuidado & Naturalidade',
     defaultBeforeAfterCategory: 'Harmonização facial',
   },
   {
@@ -63,7 +63,7 @@ export const CATEGORY_SHOWCASE: CategoryShowcaseMeta[] = [
 ];
 
 export const CATEGORY_DISPLAY_MAP: Record<TreatmentCategory, string> = {
-  'Estética Facial': 'Beleza Facial',
+  'Estética Facial': 'Estética Facial',
   'Estética Corporal': 'Estética Corporal e Íntima',
   'Laser e Tecnologias': 'Tecnologias e Equipamentos',
   Odontologia: 'Odontologia',
@@ -75,6 +75,61 @@ export function getCategoryDisplayName(
   return (
     CATEGORY_DISPLAY_MAP[category as TreatmentCategory] || category
   );
+}
+
+export type FacialSubGroup =
+  | 'Limpeza e renovação da pele'
+  | 'Firmeza, hidratação e harmonização'
+  | 'Outros procedimentos';
+
+const FACIAL_CLEANSE_RENEWAL_SLUGS = new Set([
+  'limpeza-de-pele-profunda',
+  'peeling-facial',
+  'peeling-de-hollywood',
+  'microagulhamento-facial',
+  'laser-lavieen',
+  'laser-co2-fracionado',
+]);
+
+const FACIAL_FIRMNESS_HARMONIZATION_SLUGS = new Set([
+  'morpheus-8',
+  'ultraformer-hipro',
+  'jato-de-plasma',
+  'bioestimuladores',
+  'skinbooster',
+  'toxina-botulinica',
+  'preenchimento-facial-e-labial',
+]);
+
+const FACIAL_OTHER_SLUGS = new Set([
+  'tratamento-capilar-mmp',
+  'remocao-de-tatuagem-a-laser',
+]);
+
+export function resolveFacialSubGroup(slug: string): FacialSubGroup {
+  const s = slug.toLowerCase();
+  if (FACIAL_CLEANSE_RENEWAL_SLUGS.has(s)) {
+    return 'Limpeza e renovação da pele';
+  }
+  if (FACIAL_FIRMNESS_HARMONIZATION_SLUGS.has(s)) {
+    return 'Firmeza, hidratação e harmonização';
+  }
+  if (FACIAL_OTHER_SLUGS.has(s)) {
+    return 'Outros procedimentos';
+  }
+  if (
+    s.includes('limpeza') ||
+    s.includes('peeling') ||
+    s.includes('microagulhamento') ||
+    s.includes('lavieen') ||
+    s.includes('co2')
+  ) {
+    return 'Limpeza e renovação da pele';
+  }
+  if (s.includes('capilar') || s.includes('mmp') || s.includes('tatuagem')) {
+    return 'Outros procedimentos';
+  }
+  return 'Firmeza, hidratação e harmonização';
 }
 
 export type CorporalSubGroup =
@@ -156,6 +211,7 @@ export function resolveBeforeAfterCategoryForTreatment(
     treatment.category === 'Laser e Tecnologias' ||
     slug.includes('laser') ||
     slug.includes('co2') ||
+    slug.includes('lavieen') ||
     slug.includes('endolift')
   ) {
     return 'Tratamentos a laser';

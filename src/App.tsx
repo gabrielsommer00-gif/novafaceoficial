@@ -4,6 +4,7 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp.tsx';
 import { OFFICIAL_LOGO_PATH } from './components/NovaFaceLogo.tsx';
 import { PublicFooter } from './components/PublicFooter.tsx';
 import { PublicHeader } from './components/PublicHeader.tsx';
+import { SplashScreen } from './components/SplashScreen.tsx';
 import { SyringeBackdrop } from './components/SyringeBackdrop.tsx';
 import { fetchPublicBootstrap, verifyAdminToken } from './lib/api.ts';
 import { AboutPage } from './pages/AboutPage.tsx';
@@ -60,6 +61,14 @@ export default function App() {
 
   // Admin bearer token held strictly in React memory (never persisted in localStorage)
   const [adminToken, setAdminToken] = useState<string | null>(null);
+
+  // One-time initial splash screen (public entry only, never repeats on navigation)
+  const [showSplash, setShowSplash] = useState<boolean>(
+    () => !getPathname().startsWith('/admin')
+  );
+  const handleSplashFinish = useCallback(() => {
+    setShowSplash(false);
+  }, []);
 
   const loadBootstrap = useCallback(async () => {
     try {
@@ -180,12 +189,22 @@ export default function App() {
     );
   }
 
+  const isPublicReady = !loadingPublic && Boolean(publicData);
+  const splashNode = showSplash ? (
+    <SplashScreen
+      logoUrl={publicData?.settings.logo_url || OFFICIAL_LOGO_PATH}
+      isReady={isPublicReady}
+      onFinish={handleSplashFinish}
+    />
+  ) : null;
+
   // LOADING / ERROR STATES FOR AREA 1
   if (loadingPublic || !publicData) {
     return (
-      <div className="min-h-screen bg-[#F5E8E2] flex flex-col items-center justify-center px-6 text-center space-y-3">
+      <>
+        {!loadError && splashNode}
         {loadError ? (
-          <>
+          <div className="min-h-screen bg-[#F5E8E2] flex flex-col items-center justify-center px-6 text-center space-y-3">
             <p className="font-serif text-2xl text-[#0B0B0B]">
               NovaFace Experience
             </p>
@@ -200,18 +219,11 @@ export default function App() {
             >
               Tentar novamente
             </button>
-          </>
-        ) : (
-          <div className="space-y-2">
-            <p className="font-serif text-2xl text-[#0B0B0B]">
-              NovaFace Experience
-            </p>
-            <p className="text-xs tracking-[0.18em] uppercase text-[#524B47]">
-              Natural Beauty Technology
-            </p>
           </div>
+        ) : (
+          <div className="min-h-screen bg-[#F5E8E2]" />
         )}
-      </div>
+      </>
     );
   }
 
@@ -278,32 +290,35 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#F5E8E2] text-[#0B0B0B] overflow-x-clip">
-      <SyringeBackdrop />
+    <>
+      {splashNode}
+      <div className="relative min-h-screen flex flex-col bg-[#F5E8E2] text-[#0B0B0B] overflow-x-clip">
+        <SyringeBackdrop />
 
-      <div className="relative z-[2] flex flex-col min-h-screen bg-transparent">
-        <PublicHeader
-          currentPath={pathname}
-          logoUrl={settings.logo_url}
-          onNavigate={navigate}
-          onOpenEvaluation={openEvaluation}
+        <div className="relative z-[2] flex flex-col min-h-screen bg-transparent">
+          <PublicHeader
+            currentPath={pathname}
+            logoUrl={settings.logo_url}
+            onNavigate={navigate}
+            onOpenEvaluation={openEvaluation}
+          />
+
+          <main className="flex-1 bg-transparent">{pageView}</main>
+
+          <PublicFooter settings={settings} onNavigate={navigate} />
+        </div>
+
+        <FloatingWhatsApp whatsappDigits={settings.whatsapp_digits} />
+
+        <EvaluationModal
+          isOpen={evalModalOpen}
+          onClose={() => setEvalModalOpen(false)}
+          initialProcedure={evalProcedure}
+          treatments={treatments}
+          settings={settings}
+          onNavigatePrivacy={() => navigate('/privacidade')}
         />
-
-        <main className="flex-1 bg-transparent">{pageView}</main>
-
-        <PublicFooter settings={settings} onNavigate={navigate} />
       </div>
-
-      <FloatingWhatsApp whatsappDigits={settings.whatsapp_digits} />
-
-      <EvaluationModal
-        isOpen={evalModalOpen}
-        onClose={() => setEvalModalOpen(false)}
-        initialProcedure={evalProcedure}
-        treatments={treatments}
-        settings={settings}
-        onNavigatePrivacy={() => navigate('/privacidade')}
-      />
-    </div>
+    </>
   );
 }

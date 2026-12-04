@@ -22,7 +22,7 @@ export function PublicFooter({ settings, onNavigate }: PublicFooterProps) {
               variant="light"
             />
             <p className="text-sm text-[#F5E8E2]/90 leading-relaxed max-w-sm">
-              Beleza facial, estética corporal e íntima, tecnologias e
+              Estética facial, estética corporal e íntima, tecnologias e
               equipamentos, saúde, bem-estar e odontologia em{' '}
               {settings.unit_label}.
             </p>
