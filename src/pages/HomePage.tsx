@@ -49,7 +49,7 @@ const PILLARS = [
     index: '03',
     title: 'Tecnologias e Equipamentos',
     description:
-      'Morpheus8 (microagulhamento e radiofrequência), Laser CO₂ fracionado, Endolift, IPro e Hidro selecionados após avaliação.',
+      'Contamos com Morpheus8 (tecnologia de microagulhamento e radiofrequência), Laser CO₂ fracionado, Endolift, IPro e Hidro, conduzidos após avaliação presencial para respeitar as características da sua pele.',
   },
   {
     index: '04',
@@ -411,9 +411,11 @@ export function HomePage({
                           text={item.displayName}
                           className="font-serif text-2xl text-[#0B0B0B] group-hover:text-[#9F4C14] transition-colors"
                         />
-                        <p className="mt-2 text-sm text-[#524B47] leading-relaxed">
-                          {item.description}
-                        </p>
+                        {item.description && (
+                          <p className="mt-2 text-sm text-[#524B47] leading-relaxed">
+                            {item.description}
+                          </p>
+                        )}
                       </div>
 
                       <div className="pt-3 border-t border-[#C4611D]/14 flex items-center justify-between text-xs font-medium text-[#0B0B0B]">
@@ -506,9 +508,11 @@ export function HomePage({
                         </a>
                       </h3>
 
-                      <p className="mt-2 text-sm text-[#524B47] leading-relaxed line-clamp-3">
-                        {treatment.short_description}
-                      </p>
+                      {treatment.short_description && (
+                        <p className="mt-2 text-sm text-[#524B47] leading-relaxed line-clamp-3">
+                          {treatment.short_description}
+                        </p>
+                      )}
                     </div>
 
                     <div className="pt-4 border-t border-[#C4611D]/14 flex items-center justify-between">

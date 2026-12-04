@@ -19,7 +19,7 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
     hero_subtitle:
       'Estética, saúde e bem-estar em uma experiência que valoriza sua beleza natural e sua individualidade.',
     about_philosophy:
-      'Na NovaFace, acreditamos em uma estética que respeita os traços únicos de cada pessoa. Em nossa unidade em São Caetano do Sul, unimos atendimento profissional, acolhimento e cuidado individualizado para promover harmonia, saúde e autoestima — com naturalidade e transparência.',
+      'Nosso compromisso é respeitar a individualidade de cada pessoa. Unimos cuidado profissional e acolhimento para cuidar da sua saúde, valorizar sua autoestima e realçar sua beleza com naturalidade.',
     cta_title: 'Harmonia que se vê no espelho, não só na foto.',
     cta_subtitle:
       'Converse com nossa equipe em São Caetano do Sul para receber informações aprovadas sobre os procedimentos e solicitar sua avaliação presencial.',
@@ -240,24 +240,22 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
     },
     {
       id: 8,
-      slug: 'ultraformer-hipro',
-      name: 'Ultraformer HiPRO',
+      slug: 'fios-de-pdo',
+      name: 'Fios de PDO',
       category: 'Estética Facial',
-      short_description:
-        'Ultrassom microfocado para firmeza e definição do contorno facial.',
-      approved_info:
-        'Protocolo planejado em consulta presencial conforme avaliação da firmeza cutânea e das áreas faciais a serem tratadas.',
+      short_description: '',
+      approved_info: '',
       evaluation_guidance:
-        'Consulte disponibilidade de agenda e agende sua avaliação presencial.',
-      image_url: '/src/assets/images/svc_ultraformer_hipro_1796399526754.jpg',
-      image_kind: 'editorial',
+        'Agende sua avaliação presencial para orientações personalizadas na unidade.',
+      image_url: null,
+      image_kind: 'none',
       professional_id: 1,
       professional_name: 'Dra. Ana Paula Nunes da Silva',
       professional_role: 'Enfermeira esteticista',
       professional_registry: 'COREN-SP 223913',
       is_active: true,
       is_featured: false,
-      status: 'on_request',
+      status: 'available',
       display_order: 8,
     },
     {
@@ -369,52 +367,6 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
       is_featured: true,
       status: 'available',
       display_order: 13,
-    },
-
-    // ESTÉTICA FACIAL — OUTROS PROCEDIMENTOS
-    {
-      id: 14,
-      slug: 'tratamento-capilar-mmp',
-      name: 'Tratamento capilar com MMP',
-      category: 'Estética Facial',
-      short_description:
-        'Microinfusão de medicamentos no couro cabeludo.',
-      approved_info:
-        'Protocolo conduzido após avaliação presencial das características do couro cabeludo e das necessidades individuais de cuidado.',
-      evaluation_guidance:
-        'Solicite uma avaliação presencial para conversar sobre etapas e cuidados do atendimento.',
-      image_url: '/src/assets/images/svc_tratamento_capilar_mmp_1796399527956.jpg',
-      image_kind: 'editorial',
-      professional_id: 1,
-      professional_name: 'Dra. Ana Paula Nunes da Silva',
-      professional_role: 'Enfermeira esteticista',
-      professional_registry: 'COREN-SP 223913',
-      is_active: true,
-      is_featured: false,
-      status: 'on_request',
-      display_order: 14,
-    },
-    {
-      id: 15,
-      slug: 'remocao-de-tatuagem-a-laser',
-      name: 'Remoção de tatuagem a laser',
-      category: 'Estética Facial',
-      short_description:
-        'Tratamento planejado conforme região, cores e características da tatuagem.',
-      approved_info:
-        'Atendimento avaliado presencialmente considerando localização, pigmentos e intervalo recomendado entre sessões, além dos cuidados pré e pós-procedimento.',
-      evaluation_guidance:
-        'Entre em contato pelo WhatsApp oficial para agendar sua avaliação presencial.',
-      image_url: '/src/assets/images/proc_remocao_cuidados_1796269659963.jpg',
-      image_kind: 'editorial',
-      professional_id: 1,
-      professional_name: 'Dra. Ana Paula Nunes da Silva',
-      professional_role: 'Enfermeira esteticista',
-      professional_registry: 'COREN-SP 223913',
-      is_active: true,
-      is_featured: false,
-      status: 'on_request',
-      display_order: 15,
     },
 
     // ESTÉTICA CORPORAL E ÍNTIMA (Estética Corporal)
@@ -862,28 +814,6 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
       is_featured: false,
       status: 'on_request',
       display_order: 35,
-    },
-    {
-      id: 36,
-      slug: 'tecnologia-ipro',
-      name: 'IPro',
-      category: 'Laser e Tecnologias',
-      short_description:
-        'Tecnologia estética complementar integrada aos cuidados personalizados da unidade.',
-      approved_info:
-        'Detalhes técnicos e disponibilidade de agenda são apresentados pela equipe durante a avaliação.',
-      evaluation_guidance:
-        'Consulte disponibilidade pelo nosso canal oficial de atendimento.',
-      image_url: '/src/assets/images/svc_tecnologia_ipro.jpg',
-      image_kind: 'editorial',
-      professional_id: null,
-      professional_name: null,
-      professional_role: null,
-      professional_registry: null,
-      is_active: true,
-      is_featured: false,
-      status: 'on_request',
-      display_order: 36,
     },
     {
       id: 37,

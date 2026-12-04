@@ -230,8 +230,12 @@ function migrateContentAndIdentity2026(): void {
   const officialLogoPath = STATIC_PUBLIC_BOOTSTRAP.settings.logo_url;
 
   const settingsRow = db
-    .prepare('SELECT logo_url, hero_image_url FROM institutional_settings WHERE id = 1')
-    .get() as { logo_url?: string; hero_image_url?: string } | undefined;
+    .prepare(
+      'SELECT logo_url, hero_image_url, about_philosophy FROM institutional_settings WHERE id = 1'
+    )
+    .get() as
+    | { logo_url?: string; hero_image_url?: string; about_philosophy?: string }
+    | undefined;
 
   if (settingsRow) {
     if (
@@ -243,6 +247,17 @@ function migrateContentAndIdentity2026(): void {
       db.prepare(
         'UPDATE institutional_settings SET logo_url = ? WHERE id = 1'
       ).run(officialLogoPath);
+    }
+
+    if (
+      !settingsRow.about_philosophy ||
+      settingsRow.about_philosophy.startsWith(
+        'Na NovaFace, acreditamos em uma estética'
+      )
+    ) {
+      db.prepare(
+        'UPDATE institutional_settings SET about_philosophy = ? WHERE id = 1'
+      ).run(STATIC_PUBLIC_BOOTSTRAP.settings.about_philosophy);
     }
 
     // Remover fotografia da unidade no hero caso ainda exista
@@ -342,12 +357,15 @@ function migrateContentAndIdentity2026(): void {
      WHERE slug IN (
        'tecnologia-fotona',
        'tecnologia-lavieen',
+       'tecnologia-ipro',
+       'ultraformer-hipro',
+       'tratamento-capilar-mmp',
        'remocao-de-tatuagem',
+       'remocao-de-tatuagem-a-laser',
        'harmonizacao-facial',
        'preenchimento',
        'preenchimento-labial',
        'botox-regioes-olhos-testa',
-       'fios-de-pdo',
        'endolift-facial'
      )
      OR category = 'Remoção e Cuidados'`
@@ -392,14 +410,12 @@ function migrateContentAndIdentity2026(): void {
     'laser-lavieen',
     'laser-co2-fracionado',
     'morpheus-8',
-    'ultraformer-hipro',
+    'fios-de-pdo',
     'jato-de-plasma',
     'bioestimuladores',
     'skinbooster',
     'toxina-botulinica',
     'preenchimento-facial-e-labial',
-    'tratamento-capilar-mmp',
-    'remocao-de-tatuagem-a-laser',
     'laser-co2-fracionado-corporal',
     'ozonioterapia',
     'tecnologia-co2-fracionado',
@@ -458,7 +474,7 @@ function migrateContentAndIdentity2026(): void {
         updateOrderAndProf.run(idx + 1, resolvedProfId, existing.id);
       }
 
-      if (t.image_url && existing.image_kind !== 'authorized_photo') {
+      if (existing.image_kind !== 'authorized_photo') {
         updateEditorialImg.run(t.image_url, t.image_kind, existing.id);
       }
     }

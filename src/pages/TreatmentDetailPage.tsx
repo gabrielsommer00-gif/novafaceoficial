@@ -5,7 +5,6 @@ import { ImageRevealFrame, RevealBlock } from '../components/MotionReveal.tsx';
 import { TypewriterHeading } from '../components/TypewriterHeading.tsx';
 import {
   getCategoryDisplayName,
-  getCategoryShowcaseMeta,
   resolveBeforeAfterCategoryForTreatment,
 } from '../lib/categoryMedia.ts';
 import { buildDirectWhatsAppUrl } from '../lib/whatsapp.ts';
@@ -61,9 +60,8 @@ export function TreatmentDetailPage({
     );
   }
 
-  const categoryMeta = getCategoryShowcaseMeta(treatment.category);
   const displayCategoryName = getCategoryDisplayName(treatment.category);
-  const displayImageUrl = treatment.image_url || categoryMeta.imageUrl;
+  const displayImageUrl = treatment.image_url;
   const beforeAfterCategory =
     resolveBeforeAfterCategoryForTreatment(treatment);
 
@@ -82,7 +80,7 @@ export function TreatmentDetailPage({
             className="inline-flex items-center gap-2 text-xs font-medium text-[#524B47] hover:text-[#0B0B0B] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Voltar para Conheça Nossos Tratamentos</span>
+            <span>Voltar para Tratamentos</span>
           </button>
 
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -100,7 +98,9 @@ export function TreatmentDetailPage({
                 {treatment.image_url &&
                 treatment.image_kind === 'authorized_photo'
                   ? 'Fotografia autorizada pela unidade NovaFace.'
-                  : 'Imagem ilustrativa editorial — cada caso é avaliado individualmente.'}
+                  : treatment.image_url
+                    ? 'Imagem ilustrativa editorial — cada caso é avaliado individualmente.'
+                    : 'Espaço reservado para imagem exclusiva do procedimento.'}
               </p>
             </ImageRevealFrame>
 
@@ -127,21 +127,25 @@ export function TreatmentDetailPage({
                   className="mt-2 font-serif text-3xl sm:text-4xl text-[#0B0B0B] leading-tight"
                 />
 
-                <p className="mt-4 text-base text-[#0B0B0B]/88 leading-relaxed">
-                  {treatment.short_description}
-                </p>
+                {treatment.short_description && (
+                  <p className="mt-4 text-base text-[#0B0B0B]/88 leading-relaxed">
+                    {treatment.short_description}
+                  </p>
+                )}
               </div>
 
-              <div className="pt-6 border-t border-[#C4611D]/16 space-y-3">
-                <TypewriterHeading
-                  as="h2"
-                  text="Informações Institucionais"
-                  className="font-serif text-xl text-[#0B0B0B]"
-                />
-                <p className="text-sm sm:text-base text-[#524B47] leading-relaxed">
-                  {treatment.approved_info}
-                </p>
-              </div>
+              {treatment.approved_info && (
+                <div className="pt-6 border-t border-[#C4611D]/16 space-y-3">
+                  <TypewriterHeading
+                    as="h2"
+                    text="Informações Institucionais"
+                    className="font-serif text-xl text-[#0B0B0B]"
+                  />
+                  <p className="text-sm sm:text-base text-[#524B47] leading-relaxed">
+                    {treatment.approved_info}
+                  </p>
+                </div>
+              )}
 
               {treatment.professional_name && (
                 <div className="p-5 rounded-2xl bg-[#FCF8F6]/90 backdrop-blur-xs border border-[#C4611D]/18 nf-depth-card flex items-start gap-3.5">

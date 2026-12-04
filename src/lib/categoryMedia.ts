@@ -54,8 +54,7 @@ export const CATEGORY_SHOWCASE: CategoryShowcaseMeta[] = [
     displayName: 'Odontologia',
     index: '04',
     tagline: 'Saúde bucal, reabilitação e estética do sorriso',
-    description:
-      'Alinhadores invisíveis, clareamento, facetas em resina, implante dentário e odontologia clínica realizados por cirurgiões-dentistas habilitados.',
+    description: '',
     imageUrl: '/src/assets/images/cat_odontologia.jpg',
     accentLabel: 'Sorriso & Saúde',
     defaultBeforeAfterCategory: 'Procedimentos odontológicos',
@@ -79,8 +78,7 @@ export function getCategoryDisplayName(
 
 export type FacialSubGroup =
   | 'Limpeza e renovação da pele'
-  | 'Firmeza, hidratação e harmonização'
-  | 'Outros procedimentos';
+  | 'Firmeza, hidratação e harmonização';
 
 const FACIAL_CLEANSE_RENEWAL_SLUGS = new Set([
   'limpeza-de-pele-profunda',
@@ -93,17 +91,12 @@ const FACIAL_CLEANSE_RENEWAL_SLUGS = new Set([
 
 const FACIAL_FIRMNESS_HARMONIZATION_SLUGS = new Set([
   'morpheus-8',
-  'ultraformer-hipro',
+  'fios-de-pdo',
   'jato-de-plasma',
   'bioestimuladores',
   'skinbooster',
   'toxina-botulinica',
   'preenchimento-facial-e-labial',
-]);
-
-const FACIAL_OTHER_SLUGS = new Set([
-  'tratamento-capilar-mmp',
-  'remocao-de-tatuagem-a-laser',
 ]);
 
 export function resolveFacialSubGroup(slug: string): FacialSubGroup {
@@ -114,9 +107,6 @@ export function resolveFacialSubGroup(slug: string): FacialSubGroup {
   if (FACIAL_FIRMNESS_HARMONIZATION_SLUGS.has(s)) {
     return 'Firmeza, hidratação e harmonização';
   }
-  if (FACIAL_OTHER_SLUGS.has(s)) {
-    return 'Outros procedimentos';
-  }
   if (
     s.includes('limpeza') ||
     s.includes('peeling') ||
@@ -125,9 +115,6 @@ export function resolveFacialSubGroup(slug: string): FacialSubGroup {
     s.includes('co2')
   ) {
     return 'Limpeza e renovação da pele';
-  }
-  if (s.includes('capilar') || s.includes('mmp') || s.includes('tatuagem')) {
-    return 'Outros procedimentos';
   }
   return 'Firmeza, hidratação e harmonização';
 }

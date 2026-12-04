@@ -48,11 +48,6 @@ const FACIAL_SUBGROUPS: Array<{
     description:
       'Procedimentos planejados para sustentação, viço, suavização de linhas de expressão, contorno e volume com naturalidade.',
   },
-  {
-    key: 'Outros procedimentos',
-    description:
-      'Atendimentos específicos avaliados de forma individualizada conforme região e características de cada paciente.',
-  },
 ];
 
 const CORPORAL_SUBGROUPS: Array<{
@@ -191,9 +186,11 @@ export function TreatmentsPage({
               </a>
             </h2>
 
-            <p className="mt-2 text-sm text-[#524B47] leading-relaxed">
-              {treatment.short_description}
-            </p>
+            {treatment.short_description && (
+              <p className="mt-2 text-sm text-[#524B47] leading-relaxed">
+                {treatment.short_description}
+              </p>
+            )}
           </div>
 
           <div className="pt-4 border-t border-[#C4611D]/14 flex items-center justify-between gap-2">
@@ -225,27 +222,8 @@ export function TreatmentsPage({
     <div>
       <div className="py-12 sm:py-16 border-b border-[#C4611D]/16">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-          <RevealBlock>
-            <div className="max-w-2xl">
-              <p className="text-xs uppercase tracking-[0.2em] text-[#524B47] font-medium">
-                Catálogo Oficial · Natural Beauty Technology
-              </p>
-              <TypewriterHeading
-                as="h1"
-                text="Conheça Nossos Tratamentos"
-                speedMs={30}
-                className="mt-2 font-serif text-3xl sm:text-5xl text-[#0B0B0B] leading-tight"
-              />
-              <p className="mt-4 text-base text-[#524B47] leading-relaxed">
-                Explore os procedimentos organizados por área de cuidado. Cada
-                atendimento é precedido de avaliação presencial individualizada
-                em São Caetano do Sul.
-              </p>
-            </div>
-          </RevealBlock>
-
           {activeCategoryMeta && (
-            <RevealBlock delay={0.05} className="mt-8">
+            <RevealBlock delay={0.05} className="mb-8">
               <div className="rounded-2xl overflow-hidden border border-[#C4611D]/20 bg-[#FCF8F6]/94 backdrop-blur-xs nf-depth-card grid grid-cols-1 md:grid-cols-12 items-stretch">
                 <div className="md:col-span-4 aspect-[16/10] md:aspect-auto bg-[#F5E8E2]">
                   <img
@@ -264,16 +242,22 @@ export function TreatmentsPage({
                     text={activeCategoryMeta.displayName}
                     className="font-serif text-2xl sm:text-3xl text-[#0B0B0B]"
                   />
-                  <p className="text-sm sm:text-base text-[#524B47] leading-relaxed">
-                    {activeCategoryMeta.description}
-                  </p>
+                  {activeCategoryMeta.description && (
+                    <p className="text-sm sm:text-base text-[#524B47] leading-relaxed">
+                      {activeCategoryMeta.description}
+                    </p>
+                  )}
                 </div>
               </div>
             </RevealBlock>
           )}
 
           {/* Filtros e Busca */}
-          <div className="mt-8 pt-6 border-t border-[#C4611D]/16 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div
+            className={`flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${
+              activeCategoryMeta ? 'pt-6 border-t border-[#C4611D]/16' : ''
+            }`}
+          >
             <div className="flex flex-wrap gap-2">
               {CATEGORIES.map((cat) => (
                 <button

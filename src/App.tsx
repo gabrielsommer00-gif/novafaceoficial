@@ -137,8 +137,7 @@ export default function App() {
     if (pathname.startsWith('/admin')) {
       document.title = 'NovaFace Gestão | Painel Administrativo';
     } else if (pathname === '/tratamentos') {
-      document.title =
-        'Conheça Nossos Tratamentos | NovaFace São Caetano do Sul';
+      document.title = 'Tratamentos | NovaFace São Caetano do Sul';
     } else if (pathname.startsWith('/tratamentos/') && publicData) {
       const slug = pathname.replace('/tratamentos/', '');
       const t = publicData.treatments.find((item) => item.slug === slug);
