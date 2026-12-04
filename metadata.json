@@ -1,0 +1,8 @@
+{
+  "name": "Novaface oficial ",
+  "description": "Plataforma institucional, catálogo de procedimentos e gestão da unidade NovaFace São Caetano do Sul — estética facial, corporal, saúde, bem-estar e odontologia estética.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
